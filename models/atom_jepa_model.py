@@ -4,7 +4,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader, Dataset
 from atom_jepa import AtomJEPA
-from readouts import build_readout
+from models.readouts import build_readout
 
 
 class Conformers(Dataset):

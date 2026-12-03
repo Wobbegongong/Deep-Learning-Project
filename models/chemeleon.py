@@ -1,10 +1,10 @@
 import numpy as np
 import torch
-from torch import nn
+from torch import nn 
 from torch.utils.data import DataLoader, Dataset
 from chemprop import featurizers
 from models.readouts import build_readout
-from chemprop import data, models, featurizers, nn
+from chemprop import data, models, featurizers, nn as chemprop_nn
 
 class ChempropBatchLoader:
     """Because CheMeleon does not use conformers, we need to make a different batch loader"""
@@ -30,10 +30,10 @@ class CheMeleonModel(nn.Module):
         self.device = torch.device(device)
         self.chemeleon_mp = torch.load("chemeleon_mp.pt", weights_only=True)    
         
-        self.encoder = nn.BondMessagePassing(**self.chemeleon_mp['hyper_parameters'])
+        self.encoder = chemprop_nn.BondMessagePassing(**self.chemeleon_mp['hyper_parameters'])
         self.encoder.load_state_dict(self.chemeleon_mp['state_dict'])
         self.featurizer = featurizers.SimpleMoleculeMolGraphFeaturizer()
-        self.agg = nn.MeanAggregation()
+        self.agg = chemprop_nn.MeanAggregation()
         #self.encoder.set_grad_checkpointing(not cfg.freeze_encoder)
         self.encoder.requires_grad_(not cfg.freeze_encoder)
         self.readout = build_readout(readout, self.encoder.output_dim, n_targets).to(self.encoder.device)

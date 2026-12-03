@@ -32,15 +32,12 @@ class CheMeleonModel(nn.Module):
         
         self.encoder = chemprop_nn.BondMessagePassing(**self.chemeleon_mp['hyper_parameters'])
         self.encoder.load_state_dict(self.chemeleon_mp['state_dict'])
+        self.encoder.to(self.device)
         self.featurizer = featurizers.SimpleMoleculeMolGraphFeaturizer()
-        self.agg = chemprop_nn.MeanAggregation()
+        self.agg = chemprop_nn.MeanAggregation().to(self.device)
         #self.encoder.set_grad_checkpointing(not cfg.freeze_encoder)
         self.encoder.requires_grad_(not cfg.freeze_encoder)
-        self.readout = build_readout(readout, self.encoder.output_dim, n_targets).to(self.encoder.device)
-
-    @property
-    def device(self):
-        return self.encoder.device
+        self.readout = build_readout(readout, self.encoder.output_dim, n_targets).to(self.device)
 
     def train(self, mode=True):
         super().train(mode)

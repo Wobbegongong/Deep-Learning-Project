@@ -7,4 +7,4 @@ from models.atom_jepa_model import AtomJEPAModel
 from models.baselines import FeatureModel
 from models.chemeleon import CheMeleonModel
 
-MODELS = {'atom_jepa': AtomJEPAModel, 'features': FeatureModel, 'CheMeleon':CheMeleonModel}
+MODELS = {'atom_jepa': AtomJEPAModel, 'features': FeatureModel, 'chemeleon': CheMeleonModel}
